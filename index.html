@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>High School GPA Calculator</title>
+    <meta
+      name="description"
+      content="Track classes, credits, and weighted difficulty to calculate your GPA fast."
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📘</text></svg>"
+    />
+  </head>
+  <body>
+    <main class="container">
+      <header class="page-header">
+        <h1>High School GPA Calculator</h1>
+        <p class="lede">
+          Track classes, credits, and weighted difficulty to calculate your GPA fast.
+        </p>
+      </header>
+
+      <section class="card" aria-labelledby="add-course-heading">
+        <h2 id="add-course-heading">Add a Course</h2>
+        <form id="course-form" class="form-grid" novalidate>
+          <div class="field field--name">
+            <label for="course-name">Course Name</label>
+            <input
+              type="text"
+              id="course-name"
+              name="course-name"
+              placeholder="e.g. AP United States History"
+              maxlength="80"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="course-grade">Letter Grade</label>
+            <select id="course-grade" name="course-grade" required>
+              <option value="A+">A+</option>
+              <option value="A" selected>A</option>
+              <option value="A-">A−</option>
+              <option value="B+">B+</option>
+              <option value="B">B</option>
+              <option value="B-">B−</option>
+              <option value="C+">C+</option>
+              <option value="C">C</option>
+              <option value="C-">C−</option>
+              <option value="D+">D+</option>
+              <option value="D">D</option>
+              <option value="F">F</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="course-credits">Credits</label>
+            <input
+              type="number"
+              id="course-credits"
+              name="course-credits"
+              min="0"
+              step="0.5"
+              inputmode="decimal"
+              value="1"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="course-level">Course Level</label>
+            <select id="course-level" name="course-level" required>
+              <option value="regular" selected>Regular</option>
+              <option value="honors">Honors (+0.5)</option>
+              <option value="ap">AP/IB (+1.0)</option>
+            </select>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn btn--primary">Add Course</button>
+            <button type="button" class="btn btn--secondary" id="load-demo">Load Demo Data</button>
+            <button type="button" class="btn btn--ghost" id="clear-all">Clear All</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="courses-heading">
+        <h2 id="courses-heading">Your Courses</h2>
+        <div class="table-wrap">
+          <table class="courses-table">
+            <thead>
+              <tr>
+                <th scope="col">Course</th>
+                <th scope="col">Grade</th>
+                <th scope="col">Credits</th>
+                <th scope="col">Level</th>
+                <th scope="col" class="num">Points</th>
+                <th scope="col" aria-label="Actions"></th>
+              </tr>
+            </thead>
+            <tbody id="courses-body"></tbody>
+          </table>
+          <p id="courses-empty" class="empty">
+            No courses yet. Add one above or load demo data to get started.
+          </p>
+        </div>
+      </section>
+
+      <section class="card results" aria-labelledby="results-heading">
+        <h2 id="results-heading">GPA Results</h2>
+        <div class="results-grid">
+          <div class="stat">
+            <p class="stat__label">Unweighted GPA</p>
+            <p class="stat__value" id="stat-unweighted">0.00</p>
+            <p class="stat__scale">on a 4.00 scale</p>
+          </div>
+          <div class="stat stat--accent">
+            <p class="stat__label">Weighted GPA</p>
+            <p class="stat__value" id="stat-weighted">0.00</p>
+            <p class="stat__scale">on a 5.00 scale</p>
+          </div>
+          <div class="stat">
+            <p class="stat__label">Total Credits</p>
+            <p class="stat__value" id="stat-credits">0.0</p>
+            <p class="stat__scale" id="stat-courses">0 courses</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card notes" aria-labelledby="notes-heading">
+        <h2 id="notes-heading">How it works</h2>
+        <ul class="notes-list">
+          <li>
+            <strong>Letter to points:</strong> A+/A = 4.0, A− = 3.7, B+ = 3.3, B = 3.0, B− = 2.7,
+            C+ = 2.3, C = 2.0, C− = 1.7, D+ = 1.3, D = 1.0, F = 0.0.
+          </li>
+          <li>
+            <strong>Weighted GPA:</strong> Honors adds <span class="num">+0.5</span> and AP/IB adds
+            <span class="num">+1.0</span> — no bonus is applied to a failing grade.
+          </li>
+          <li>
+            <strong>Credit weighting:</strong> Each course is multiplied by its credit value. A
+            year-long course is usually <span class="num">1.0</span> credit; a semester course is
+            <span class="num">0.5</span>.
+          </li>
+          <li>
+            <strong>Privacy:</strong> Your courses are saved in your browser only — nothing is sent
+            to a server.
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <p>Built as a simple, no-account GPA tool. Your data stays on this device.</p>
+    </footer>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
